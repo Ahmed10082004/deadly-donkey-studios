@@ -7,16 +7,15 @@
   <title>Deadly Donkey Studios</title>
   <link rel="icon" type="image/png" href="dds-mark-light.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="studio.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="studio.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="header-inner">
       <a class="brand" href="./" aria-label="Deadly Donkey Studios home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Deadly Donkey Studios</span>
       </a>
       <form class="site-search" role="search" data-site-search hidden>
         <div class="search-field">
@@ -31,54 +30,26 @@
       <div class="header-actions">
         <nav class="site-nav" aria-label="Main navigation" data-section-nav>
           <a href="#top" aria-current="location">Home</a>
-          <a href="#games">Games</a>
           <a href="#studio">About</a>
+          <a href="#games">Games</a>
         </nav>
         <button class="theme-button" type="button" data-theme-toggle hidden>
           <span class="theme-symbol" aria-hidden="true"></span>
-          <span data-theme-label>Dark mode</span>
+          <span class="visually-hidden" data-theme-label>Dark mode</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="featured-carousel" aria-roledescription="carousel" aria-labelledby="home-title" data-carousel>
+    <section class="featured-carousel" aria-labelledby="home-title" data-carousel>
       <h1 id="home-title" class="visually-hidden">Deadly Donkey Studios</h1>
-      <div class="carousel-art">
+      <a class="carousel-art" href="games.html" aria-label="Explore Donkee’s Adventure" data-feature-link>
         <img data-feature-image src="donkees-adventure.png" alt="Donkee and three carrots beside a red barn with the Donkee’s Adventure title" width="1024" height="500" fetchpriority="high">
-      </div>
-      <div class="carousel-bar wrap">
-        <div class="carousel-feature">
-          <h2 data-feature-title>Donkee’s Adventure</h2>
-          <a class="text-link" href="games.html" data-feature-link>Explore the game <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="carousel-dots" data-carousel-dots aria-label="Choose a featured slide" role="group" hidden></div>
-        <div class="carousel-controls" data-carousel-controls hidden>
-          <button type="button" data-slide-step="-1" aria-label="Previous slide"><span aria-hidden="true">←</span></button>
-          <button type="button" data-carousel-toggle aria-label="Pause slideshow"><span aria-hidden="true" data-playback-icon>Ⅱ</span></button>
-          <button type="button" data-slide-step="1" aria-label="Next slide"><span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <p class="visually-hidden" role="status" data-carousel-status></p>
+      </a>
     </section>
 
     <div class="wrap studio-content">
-      <section class="games-section" id="games" aria-labelledby="games-title">
-        <h2 class="section-title" id="games-title">Games</h2>
-        <div class="game-feature">
-          <a class="cover-link" href="games.html" aria-label="Explore Donkee’s Adventure">
-            <img src="donkees-adventure.png" alt="Donkee beside the red barn with three carrots" width="1024" height="500" loading="lazy">
-          </a>
-          <div class="feature-copy">
-            <p class="eyebrow">Windows · Steam</p>
-            <h3>Donkee’s Adventure</h3>
-            <p>A hungry donkey takes on 17 levels of tricky jumps, dodgy traps, and carrots worth chasing.</p>
-            <a class="text-link" href="games.html">Explore the game <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-
       <section class="studio-intro" id="studio" aria-labelledby="studio-title">
         <div>
           <h2 class="section-title" id="studio-title">Our company</h2>
@@ -103,12 +74,21 @@
         </section>
       </div>
 
+      <section class="games-section" id="games" aria-labelledby="games-title">
+        <h2 class="section-title" id="games-title">Games</h2>
+        <div class="game-feature">
+          <a class="cover-link" href="games.html" aria-label="Explore Donkee’s Adventure">
+            <img src="donkees-adventure.png" alt="Donkee beside the red barn with three carrots" width="1024" height="500" loading="lazy">
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Windows · Steam</p>
+            <h3>Donkee’s Adventure</h3>
+            <p>A hungry donkey takes on 17 levels of tricky jumps, dodgy traps, and carrots worth chasing.</p>
+            <a class="text-link" href="games.html">Explore the game <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
-
-  <footer class="site-footer wrap">
-    <span>Deadly Donkey Studios</span>
-    <a href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Donkee’s Adventure on Steam <span aria-hidden="true">↗</span></a>
-  </footer>
 </body>
 </html>

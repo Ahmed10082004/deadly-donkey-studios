@@ -80,92 +80,51 @@
     };
     const slides = [donkee, donkee, donkee];
 
-    const artwork = carousel.querySelector('.carousel-art');
     const image = carousel.querySelector('[data-feature-image]');
-    const title = carousel.querySelector('[data-feature-title]');
     const link = carousel.querySelector('[data-feature-link]');
-    const controls = carousel.querySelector('[data-carousel-controls]');
-    const pagination = carousel.querySelector('[data-carousel-dots]');
-    const toggle = carousel.querySelector('[data-carousel-toggle]');
-    const playbackIcon = toggle.querySelector('[data-playback-icon]');
-    const status = carousel.querySelector('[data-carousel-status]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
-    let playing = !reduceMotion.matches;
-    let pointerInside = false;
-    let focusInside = false;
-    let timer;
 
-    const dots = slides.map((slide, position) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Show slide ${position + 1} of ${slides.length}`);
-      dot.addEventListener('click', () => showSlide(position, true));
-      return dot;
-    });
-    pagination.append(...dots);
+    function canRotate() {
+      return !document.hidden && !reduceMotion.matches && !link.matches(':focus-visible');
+    }
 
-    function updatePlayback() {
-      clearInterval(timer);
-      toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-      playbackIcon.textContent = playing ? 'Ⅱ' : '▶';
-      if (playing && !pointerInside && !focusInside && !document.hidden) {
-        timer = setInterval(() => showSlide(index + 1), 6500);
+    async function advance() {
+      try {
+        if (!canRotate()) return;
+
+        const next = (index + 1) % slides.length;
+        const slide = slides[next];
+        const imageChanges = image.getAttribute('src') !== slide.image;
+        if (imageChanges) {
+          const preload = new Image();
+          preload.src = slide.image;
+          try {
+            await preload.decode();
+          } catch {
+            index = next;
+            return;
+          }
+        }
+        if (!canRotate()) return;
+
+        const fade = image.animate([{ opacity: 1 }, { opacity: .82 }], { duration: 350, easing: 'ease-in-out', fill: 'forwards' });
+        await fade.finished;
+        if (canRotate()) {
+          if (imageChanges) image.src = slide.image;
+          image.alt = slide.alt;
+          link.href = slide.url;
+          link.setAttribute('aria-label', `Explore ${slide.title}`);
+          index = next;
+        }
+        fade.cancel();
+        if (canRotate()) image.animate([{ opacity: .82 }, { opacity: 1 }], { duration: 350, easing: 'ease-in-out' });
+      } finally {
+        setTimeout(advance, 6500);
       }
     }
 
-    function showSlide(next, announce = false) {
-      const previous = index;
-      index = (next + slides.length) % slides.length;
-      const slide = slides[index];
-      if (image.getAttribute('src') !== slide.image) image.src = slide.image;
-      image.alt = slide.alt;
-      title.textContent = slide.title;
-      link.href = slide.url;
-      artwork.style.setProperty('--featured-art', `url('${slide.image}')`);
-      dots.forEach((dot, position) => {
-        if (position === index) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-      });
-      if (previous !== index && !reduceMotion.matches) {
-        image.animate([{ opacity: .78 }, { opacity: 1 }], { duration: 380 });
-      }
-      if (announce) status.textContent = `Slide ${index + 1} of ${slides.length}: ${slide.title}`;
-    }
-
-    controls.querySelectorAll('[data-slide-step]').forEach(button => {
-      button.addEventListener('click', () => showSlide(index + Number(button.dataset.slideStep), true));
-    });
-    toggle.addEventListener('click', () => {
-      playing = !playing;
-      updatePlayback();
-    });
-    carousel.addEventListener('pointerenter', event => {
-      pointerInside = event.pointerType !== 'touch';
-      updatePlayback();
-    });
-    carousel.addEventListener('pointerleave', () => {
-      pointerInside = false;
-      updatePlayback();
-    });
-    carousel.addEventListener('focusin', () => {
-      focusInside = true;
-      updatePlayback();
-    });
-    carousel.addEventListener('focusout', event => {
-      focusInside = carousel.contains(event.relatedTarget);
-      updatePlayback();
-    });
-    reduceMotion.addEventListener('change', () => {
-      if (reduceMotion.matches) playing = false;
-      updatePlayback();
-    });
-    document.addEventListener('visibilitychange', updatePlayback);
-
-    pagination.hidden = false;
-    controls.hidden = false;
-    showSlide(0);
-    updatePlayback();
+    setTimeout(advance, 6500);
   }
 
   function setupSectionNav(nav) {
