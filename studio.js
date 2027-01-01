@@ -1,13 +1,13 @@
 (() => {
   const searchItems = [
     { title: 'Donkee’s Adventure', url: 'games.html', keywords: 'game platformer steam windows android screenshots gallery carrots' },
-    { title: 'Our Games', url: './#games', keywords: 'catalogue releases' },
+    { title: 'Games', url: './#games', keywords: 'catalogue releases' },
     { title: 'Our company', url: './#studio', keywords: 'about deadly donkey studios independent' },
     { title: 'Founder', url: './#founder', keywords: 'ahmed mehmood developer' },
     { title: 'Mission', url: './#mission', keywords: 'studio goals games' },
     { title: 'Vision', url: './#vision', keywords: 'studio goals future' },
     { title: 'Contact', url: './#contact', keywords: 'studio email contact@deadlydonkeystudios.com' },
-    { title: 'Donkee’s Adventure privacy policy', url: 'games.html#privacy-policy', keywords: 'android data safety ads no ads support contact' },
+    { title: 'Policies', url: 'policies.html#privacy-policy', keywords: 'privacy policy android data safety ads no ads support contact' },
   ];
 
   function normalize(value) {
@@ -156,12 +156,46 @@
     observer.observe(trailer);
   }
 
+  function setupScreenshotViewer(gallery, dialog) {
+    if (typeof dialog.showModal !== 'function') return;
+
+    const enlarged = dialog.querySelector('img');
+    let opener;
+
+    gallery.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      enlarged.alt = link.querySelector('img').alt;
+      enlarged.src = link.href;
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  }
+
+  function forwardOldPrivacyLink() {
+    if (location.hash === '#privacy-policy') {
+      location.replace('policies.html#privacy-policy');
+    }
+  }
+
   const search = document.querySelector('[data-site-search]');
   const carousel = document.querySelector('[data-carousel]');
   const sections = document.querySelector('[data-section-nav]');
   const trailer = document.querySelector('[data-game-trailer]');
+  const screenshotGallery = document.querySelector('[data-screenshot-gallery]');
+  const screenshotDialog = document.querySelector('[data-screenshot-dialog]');
   if (search) setupSearch(search);
   if (carousel) setupCarousel(carousel);
   if (sections) setupSectionNav(sections);
   if (trailer) setupTrailer(trailer);
+  if (screenshotGallery && screenshotDialog) {
+    setupScreenshotViewer(screenshotGallery, screenshotDialog);
+    forwardOldPrivacyLink();
+    window.addEventListener('hashchange', forwardOldPrivacyLink);
+  }
 })();

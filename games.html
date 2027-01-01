@@ -7,8 +7,8 @@
   <title>Donkee’s Adventure | Deadly Donkey Studios</title>
   <link rel="icon" type="image/png" href="dds-mark-light.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="studio.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="studio.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,8 +31,9 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="./">Home</a>
           <a href="./#studio">About</a>
-          <a href="./#games">Our Games</a>
+          <a href="./#games">Games</a>
           <a href="./#contact">Contact</a>
+          <a href="policies.html">Policies</a>
         </nav>
         <button class="theme-button" type="button" data-theme-toggle hidden>
           <span class="theme-symbol" aria-hidden="true"></span>
@@ -50,7 +51,7 @@
         <div class="actions">
           <a class="button button-primary" href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Play free on Steam <span aria-hidden="true">↗</span></a>
           <details class="android-release">
-            <summary class="button">Android</summary>
+            <summary class="button">Play free on Android</summary>
             <p class="platform-note">Android version in development.</p>
           </details>
         </div>
@@ -64,47 +65,39 @@
         aria-label="Donkee’s Adventure trailer" controls muted playsinline preload="none" data-game-trailer>
         <a href="donkees-adventure-trailer.mp4">Download the trailer</a>
       </video>
-      <div class="gallery">
-        <figure>
-          <a href="donkee-forest.png?v=2"><img src="donkee-forest.png?v=2" alt="View the full-size forest screenshot" width="1920" height="1080" loading="lazy"></a>
-          <figcaption>Forest</figcaption>
-        </figure>
-        <figure>
-          <a href="donkee-desert.png?v=2"><img src="donkee-desert.png?v=2" alt="View the full-size desert screenshot" width="1920" height="1080" loading="lazy"></a>
-          <figcaption>Desert</figcaption>
-        </figure>
-        <figure>
-          <a href="donkee-graveyard.png?v=2"><img src="donkee-graveyard.png?v=2" alt="View the full-size graveyard screenshot" width="1920" height="1080" loading="lazy"></a>
-          <figcaption>Graveyard</figcaption>
-        </figure>
-        <figure>
-          <a href="donkee-snow.png?v=2"><img src="donkee-snow.png?v=2" alt="View the full-size snowy mountain screenshot" width="1920" height="1080" loading="lazy"></a>
-          <figcaption>Snow</figcaption>
-        </figure>
+      <div class="gallery" data-screenshot-gallery>
+        <a href="donkee-forest.png?v=2" aria-label="Enlarge forest screenshot"><img src="donkee-forest.png?v=2" alt="Donkee jumping over spikes in the forest" width="1920" height="1080" loading="lazy"></a>
+        <a href="donkee-desert.png?v=2" aria-label="Enlarge desert screenshot"><img src="donkee-desert.png?v=2" alt="Donkee beside palm trees in the desert" width="1920" height="1080" loading="lazy"></a>
+        <a href="donkee-graveyard.png?v=2" aria-label="Enlarge graveyard screenshot"><img src="donkee-graveyard.png?v=2" alt="Donkee in a purple graveyard" width="1920" height="1080" loading="lazy"></a>
+        <a href="donkee-snow.png?v=2" aria-label="Enlarge snow screenshot"><img src="donkee-snow.png?v=2" alt="Donkee on a snowy mountainside" width="1920" height="1080" loading="lazy"></a>
       </div>
+      <dialog class="screenshot-dialog" aria-label="Gameplay screenshot" data-screenshot-dialog>
+        <form method="dialog">
+          <button class="button" type="submit" autofocus>Close</button>
+        </form>
+        <img src="donkee-forest.png?v=2" alt="" loading="lazy">
+      </dialog>
     </section>
 
-    <section class="privacy-section" id="privacy-policy" aria-labelledby="privacy-title">
-      <h2 id="privacy-title">Privacy policy</h2>
-      <p>This policy covers the Google Play version of Donkee’s Adventure, developed by Deadly Donkey Studios (Ahmed Mehmood).</p>
-
-      <h3>Game progress and settings</h3>
-      <p>The game runs without an in-game account. It saves level progress, carrots, statistics, audio and touch settings on your device. You can reset progress in the game’s Settings or clear the saved data from Android’s app settings.</p>
-
-      <h3>Ads and privacy choices</h3>
-      <p>The game uses Google AdMob to serve and measure ads. Google’s advertising SDK collects and may share IP addresses, approximate location derived from IP addresses, app and ad interactions, diagnostics, and device or account identifiers. Where permitted, the Android Advertising ID helps serve and measure ads. The App Set ID supports non-advertising analytics and fraud prevention. Depending on your region, <strong>Privacy Options</strong> in the game lets you manage ad consent. You can also manage your Advertising ID in Android settings.</p>
-      <p><a href="https://policies.google.com/technologies/ads">Google’s advertising privacy information</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
-
-      <h3>Optional No Ads purchase</h3>
-      <p>Google Play handles payment for the optional No Ads purchase. Unity In-App Purchasing checks and restores the purchase. Unity may process purchase history, identifiers, approximate location, crash logs and diagnostics to operate and monitor billing. Google Play handles card details, and the game saves the unlocked status locally.</p>
-      <p><a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a></p>
-
-      <h3>Security, retention and deletion</h3>
-      <p>The Google Mobile Ads and Unity In-App Purchasing SDKs encrypt the data they send in transit. The game keeps its local save data until you clear it. Google and Unity apply their own retention and deletion policies to data they handle. If you email support, we use the information you send to respond to your request and retain it as needed to resolve the issue and meet applicable obligations.</p>
-
-      <h3>Contact</h3>
-      <p>For privacy questions or deletion requests about information you sent us, email <a href="mailto:contact@deadlydonkeystudios.com">contact@deadlydonkeystudios.com</a>.</p>
-    </section>
+    <noscript>
+      <p id="privacy-policy"><a href="policies.html#privacy-policy">Read the privacy policy</a></p>
+    </noscript>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./#top" aria-label="Deadly Donkey Studios home"><span class="brand-mark" aria-hidden="true"></span></a>
+        <a href="mailto:contact@deadlydonkeystudios.com">contact@deadlydonkeystudios.com</a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./#top">Home</a>
+        <a href="./#studio">About</a>
+        <a href="./#games">Games</a>
+        <a href="./#contact">Contact</a>
+        <a href="games.html">Donkee’s Adventure</a>
+        <a href="policies.html">Policies</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
