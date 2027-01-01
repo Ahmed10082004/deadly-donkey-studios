@@ -388,7 +388,11 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
 }
 
 @media (max-width: 360px) {
-  .header-actions, .site-nav { gap: 8px; }
+  .header-inner { padding-inline: 10px; column-gap: 8px; }
+  .brand-mark { width: 40px; background-size: 48px; }
+  .header-actions { gap: 8px; }
+  .site-nav { gap: 6px; }
+  .site-nav a { font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
