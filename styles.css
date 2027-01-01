@@ -156,9 +156,10 @@ button[hidden] { display: none; }
 }
 
 .title-mark {
-  background: var(--wordmark) center / min(94vw, 1300px) auto no-repeat;
-  background-size: min(94vw, 1300px, calc((100svh - var(--header-height) - 82px) * 2.1)) auto;
+  background: var(--wordmark) center / min(94vw, 1280px) auto no-repeat;
+  background-size: min(94vw, 1280px, max(240px, calc((100svh - var(--header-height) - 102px) * 1.78))) auto;
   mix-blend-mode: var(--logo-blend);
+  filter: contrast(1.08);
 }
 
 .scroll-link {
