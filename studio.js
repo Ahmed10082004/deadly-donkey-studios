@@ -6,10 +6,14 @@
     { title: 'Founder', url: './#founder', keywords: 'ahmed mehmood developer' },
     { title: 'Mission', url: './#mission', keywords: 'studio goals games' },
     { title: 'Vision', url: './#vision', keywords: 'studio goals future' },
-    { title: 'Contact', url: './#contact', keywords: 'studio email contact@deadlydonkeystudios.com' },
+    { title: 'Contact', url: './#contact', keywords: 'studio email instagram contact@deadlydonkeystudios.com' },
     { title: 'Policies', url: 'policies.html', keywords: 'studio policies' },
     { title: 'Privacy policy', url: 'policies.html#privacy-policy', keywords: 'android data safety ads no ads support contact' },
     { title: 'AI policy', url: 'policies.html#ai-policy', keywords: 'artificial intelligence creative tools development' },
+    { title: 'Terms of Use', url: 'policies.html#terms-of-use', keywords: 'website site rules' },
+    { title: 'Copyright & Intellectual Property Policy', url: 'policies.html#copyright-policy', keywords: 'ip music logo artwork rights permission' },
+    { title: 'Refund Policy', url: 'policies.html#refund-policy', keywords: 'purchase steam android google play refund consumer' },
+    { title: 'End User Licence Agreement (EULA)', url: 'policies.html#eula', keywords: 'license game rules end user licence software' },
   ];
 
   function normalize(value) {
@@ -134,7 +138,8 @@
     const links = nav.querySelectorAll('a');
     function syncCurrent() {
       const hash = location.hash;
-      const section = ['#games', '#contact'].includes(hash) ? hash
+      const section = hash === '#games' ? '#games'
+        : ['#contact', '#instagram-contact'].includes(hash) ? '#contact'
         : ['#studio', '#founder', '#mission', '#vision'].includes(hash) ? '#studio' : '#top';
 
       links.forEach(link => {
