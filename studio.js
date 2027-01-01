@@ -6,6 +6,7 @@
     { title: 'Founder', url: './#founder', keywords: 'ahmed mehmood developer' },
     { title: 'Mission', url: './#mission', keywords: 'studio goals games' },
     { title: 'Vision', url: './#vision', keywords: 'studio goals future' },
+    { title: 'Contact', url: './#contact', keywords: 'studio email contact@deadlydonkeystudios.com' },
     { title: 'Donkee’s Adventure privacy policy', url: 'games.html#privacy-policy', keywords: 'android data safety ads no ads support contact' },
   ];
 
@@ -131,7 +132,7 @@
     const links = nav.querySelectorAll('a');
     function syncCurrent() {
       const hash = location.hash;
-      const section = hash === '#games' ? '#games'
+      const section = ['#games', '#contact'].includes(hash) ? hash
         : ['#studio', '#founder', '#mission', '#vision'].includes(hash) ? '#studio' : '#top';
 
       links.forEach(link => {

@@ -226,15 +226,21 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
 
 .games-section {
   margin-top: clamp(44px, 7.5vw, 90px);
+}
+
+.games-section, .contact-section {
   padding-block: clamp(44px, 7.5vw, 90px);
   border-top: 1px solid var(--line);
 }
+
+.contact-section a { color: var(--ink); overflow-wrap: anywhere; }
 
 .studio-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: center;
   gap: clamp(20px, 5vw, 72px);
+  padding-inline: clamp(8px, 1.35vw, 18px);
   padding-bottom: clamp(30px, 4.5vw, 58px);
 }
 
@@ -278,7 +284,6 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
   letter-spacing: -.05em;
 }
 
-.studio-details h3 { margin: 0 0 4px; font-size: 1.04rem; }
 .studio-details p { margin: 0; color: var(--muted); }
 
 .game-hero, .game-feature {
@@ -380,6 +385,10 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
 
 @media (max-width: 420px) {
   .gallery { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+}
+
+@media (max-width: 360px) {
+  .header-actions, .site-nav { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
