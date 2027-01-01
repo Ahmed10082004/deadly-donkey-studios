@@ -1,7 +1,7 @@
 (() => {
   const searchItems = [
     { title: 'Donkee’s Adventure', url: 'games.html', keywords: 'game platformer steam windows android screenshots gallery carrots' },
-    { title: 'Games', url: './#games', keywords: 'catalogue releases' },
+    { title: 'Our Games', url: './#games', keywords: 'catalogue releases' },
     { title: 'Our company', url: './#studio', keywords: 'about deadly donkey studios independent' },
     { title: 'Founder', url: './#founder', keywords: 'ahmed mehmood developer' },
     { title: 'Mission', url: './#mission', keywords: 'studio goals games' },
@@ -144,10 +144,24 @@
     syncCurrent();
   }
 
+  function setupTrailer(trailer) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .25) return;
+      observer.disconnect();
+      trailer.play().catch(() => {});
+    }, { threshold: .25 });
+    trailer.addEventListener('play', () => observer.disconnect(), { once: true });
+    observer.observe(trailer);
+  }
+
   const search = document.querySelector('[data-site-search]');
   const carousel = document.querySelector('[data-carousel]');
   const sections = document.querySelector('[data-section-nav]');
+  const trailer = document.querySelector('[data-game-trailer]');
   if (search) setupSearch(search);
   if (carousel) setupCarousel(carousel);
   if (sections) setupSectionNav(sections);
+  if (trailer) setupTrailer(trailer);
 })();

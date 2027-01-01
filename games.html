@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Play Donkee’s Adventure, a free 17-level 2D platformer from Deadly Donkey Studios, on Steam for Windows.">
+  <meta name="description" content="A simple, fast-paced 2D platformer where you survive chaotic challenges and explore different environments in a short but action-packed adventure.">
   <title>Donkee’s Adventure | Deadly Donkey Studios</title>
   <link rel="icon" type="image/png" href="dds-mark-light.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="studio.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="studio.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="./">Home</a>
           <a href="./#studio">About</a>
-          <a href="./#games">Games</a>
+          <a href="./#games">Our Games</a>
           <a href="./#contact">Contact</a>
         </nav>
         <button class="theme-button" type="button" data-theme-toggle hidden>
@@ -45,35 +45,40 @@
   <main id="main" class="wrap" tabindex="-1">
     <section class="game-hero" aria-labelledby="game-title">
       <div class="hero-copy">
-        <p class="eyebrow">2D platformer · Windows PC</p>
         <h1 id="game-title" class="display-title">Donkee’s<br>Adventure</h1>
-        <p class="lead">A hungry donkey, 17 levels, and a trail of carrots. Time your jumps through forests, deserts, graveyards, and snow.</p>
+        <p class="lead">A simple, fast-paced 2D platformer where you survive chaotic challenges and explore different environments in a short but action-packed adventure.</p>
         <div class="actions">
           <a class="button button-primary" href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Play free on Steam <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#privacy-policy">Android privacy policy</a>
+          <details class="android-release">
+            <summary class="button">Android</summary>
+            <p class="platform-note">Android version in development.</p>
+          </details>
         </div>
-        <p class="platform-note">Android version in development.</p>
       </div>
       <img class="game-cover" src="donkees-adventure.png" alt="Donkee’s Adventure game artwork with Donkee and three carrots against a barn" width="1024" height="500">
     </section>
 
     <section class="gallery-section" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Gameplay</h2>
+      <h2 id="gallery-title">The Game</h2>
+      <video class="game-trailer" src="donkees-adventure-trailer.mp4" poster="donkees-adventure.png" width="1280" height="720"
+        aria-label="Donkee’s Adventure trailer" controls muted playsinline preload="none" data-game-trailer>
+        <a href="donkees-adventure-trailer.mp4">Download the trailer</a>
+      </video>
       <div class="gallery">
         <figure>
-          <a href="donkee-forest.png"><img src="donkee-forest.png" alt="View the full-size forest screenshot" width="1920" height="1080" loading="lazy"></a>
+          <a href="donkee-forest.png?v=2"><img src="donkee-forest.png?v=2" alt="View the full-size forest screenshot" width="1920" height="1080" loading="lazy"></a>
           <figcaption>Forest</figcaption>
         </figure>
         <figure>
-          <a href="donkee-desert.png"><img src="donkee-desert.png" alt="View the full-size desert screenshot" width="1920" height="1080" loading="lazy"></a>
+          <a href="donkee-desert.png?v=2"><img src="donkee-desert.png?v=2" alt="View the full-size desert screenshot" width="1920" height="1080" loading="lazy"></a>
           <figcaption>Desert</figcaption>
         </figure>
         <figure>
-          <a href="donkee-graveyard.png"><img src="donkee-graveyard.png" alt="View the full-size graveyard screenshot" width="1920" height="1080" loading="lazy"></a>
+          <a href="donkee-graveyard.png?v=2"><img src="donkee-graveyard.png?v=2" alt="View the full-size graveyard screenshot" width="1920" height="1080" loading="lazy"></a>
           <figcaption>Graveyard</figcaption>
         </figure>
         <figure>
-          <a href="donkee-snow.png"><img src="donkee-snow.png" alt="View the full-size snowy mountain screenshot" width="1920" height="1080" loading="lazy"></a>
+          <a href="donkee-snow.png?v=2"><img src="donkee-snow.png?v=2" alt="View the full-size snowy mountain screenshot" width="1920" height="1080" loading="lazy"></a>
           <figcaption>Snow</figcaption>
         </figure>
       </div>
@@ -98,7 +103,7 @@
       <p>The Google Mobile Ads and Unity In-App Purchasing SDKs encrypt the data they send in transit. The game keeps its local save data until you clear it. Google and Unity apply their own retention and deletion policies to data they handle. If you email support, we use the information you send to respond to your request and retain it as needed to resolve the issue and meet applicable obligations.</p>
 
       <h3>Contact</h3>
-      <p>For privacy questions or deletion requests about information you sent us, email <a href="mailto:mr.ahmedsmehmood@gmail.com">mr.ahmedsmehmood@gmail.com</a>.</p>
+      <p>For privacy questions or deletion requests about information you sent us, email <a href="mailto:contact@deadlydonkeystudios.com">contact@deadlydonkeystudios.com</a>.</p>
     </section>
   </main>
 </body>
