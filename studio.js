@@ -7,7 +7,9 @@
     { title: 'Mission', url: './#mission', keywords: 'studio goals games' },
     { title: 'Vision', url: './#vision', keywords: 'studio goals future' },
     { title: 'Contact', url: './#contact', keywords: 'studio email contact@deadlydonkeystudios.com' },
-    { title: 'Policies', url: 'policies.html#privacy-policy', keywords: 'privacy policy android data safety ads no ads support contact' },
+    { title: 'Policies', url: 'policies.html', keywords: 'studio policies' },
+    { title: 'Privacy policy', url: 'policies.html#privacy-policy', keywords: 'android data safety ads no ads support contact' },
+    { title: 'AI policy', url: 'policies.html#ai-policy', keywords: 'artificial intelligence creative tools development' },
   ];
 
   function normalize(value) {

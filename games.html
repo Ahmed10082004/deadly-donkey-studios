@@ -7,8 +7,8 @@
   <title>Donkee’s Adventure | Deadly Donkey Studios</title>
   <link rel="icon" type="image/png" href="dds-mark-light.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="studio.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="studio.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,16 +47,22 @@
     <section class="game-hero" aria-labelledby="game-title">
       <div class="hero-copy">
         <h1 id="game-title" class="display-title">Donkee’s<br>Adventure</h1>
-        <p class="lead">A simple, fast-paced 2D platformer where you survive chaotic challenges and explore different environments in a short but action-packed adventure.</p>
         <div class="actions">
-          <a class="button button-primary" href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Play free on Steam <span aria-hidden="true">↗</span></a>
+          <a class="button steam-button" href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Play free on Steam <span aria-hidden="true">↗</span></a>
           <details class="android-release">
-            <summary class="button">Play free on Android</summary>
+            <summary class="button">Play free on Android <span aria-hidden="true">↗</span></summary>
             <p class="platform-note">Android version in development.</p>
           </details>
         </div>
       </div>
       <img class="game-cover" src="donkees-adventure.png" alt="Donkee’s Adventure game artwork with Donkee and three carrots against a barn" width="1024" height="500">
+    </section>
+
+    <section class="game-about" id="about-game" aria-labelledby="game-about-title">
+      <h2 id="game-about-title">About</h2>
+      <p>Donkee’s Adventure is a fast-paced 2D platformer about a very determined and very hungry donkey with one simple goal… carrots. Lots of them.</p>
+      <p>Across 17 levels, you’ll make your way through forests, deserts, graveyards, and snow, and just when you feel like you’ve figured things out, the game finds a new way to mess with you. It starts off simple, then it isn’t, and now you’re fully invested trying to get through one part that really shouldn’t be this hard.</p>
+      <p>It’s quick, a little chaotic, and doesn’t waste your time. You’re always moving, always retrying, and always thinking “alright this is the run” when it definitely isn’t. Some parts feel easy, some feel a bit unfair, and most of the time it sits somewhere in between. It has a little something for everyone, and really makes you feel like a donkey.</p>
     </section>
 
     <section class="gallery-section" aria-labelledby="gallery-title">
@@ -86,16 +92,23 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="./#top" aria-label="Deadly Donkey Studios home"><span class="brand-mark" aria-hidden="true"></span></a>
+        <a class="brand" href="./#top" aria-label="Deadly Donkey Studios home"><span class="footer-logo" aria-hidden="true"></span></a>
         <a href="mailto:contact@deadlydonkeystudios.com">contact@deadlydonkeystudios.com</a>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="./#top">Home</a>
-        <a href="./#studio">About</a>
-        <a href="./#games">Games</a>
-        <a href="./#contact">Contact</a>
-        <a href="games.html">Donkee’s Adventure</a>
-        <a href="policies.html">Policies</a>
+        <div class="footer-links">
+          <p class="footer-label">Studio</p>
+          <a href="./#top">Home</a>
+          <a href="./#studio">About</a>
+          <a href="./#games">Games</a>
+          <a href="./#contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <p class="footer-label">Game and policies</p>
+          <a href="games.html">Donkee’s Adventure</a>
+          <a href="policies.html">Policies</a>
+          <a href="policies.html#ai-policy">AI policy</a>
+        </div>
       </nav>
     </div>
   </footer>
