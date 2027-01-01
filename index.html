@@ -29,32 +29,49 @@
     </div>
   </header>
 
-  <main id="main" class="wrap" tabindex="-1">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <h1 id="home-title" class="display-title">Deadly Donkey<br>Studios<span aria-hidden="true">.</span></h1>
-        <p class="lead">An independent game studio making fast, playful games with tight controls and quick retries.</p>
-        <div class="actions">
-          <a class="button button-primary" href="games.html">Explore our games <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="about.html">About the studio</a>
-        </div>
-      </div>
-      <div class="logo-stage" aria-hidden="true">
-        <div class="logo-art"></div>
-      </div>
+  <main id="main" tabindex="-1">
+    <section class="title-card" aria-labelledby="home-title">
+      <h1 id="home-title" class="visually-hidden">Deadly Donkey Studios</h1>
+      <div class="title-mark" aria-hidden="true"></div>
+      <a class="scroll-link" href="#studio">
+        <span>Our company</span><span class="scroll-arrow" aria-hidden="true"></span>
+      </a>
     </section>
 
-    <section class="game-feature" aria-labelledby="feature-title">
-      <a class="cover-link" href="games.html" aria-label="Explore Donkee’s Adventure">
-        <img src="donkees-adventure.png" alt="Donkee beside the red barn with three carrots" width="1024" height="500">
-      </a>
-      <div class="feature-copy">
-        <p class="eyebrow">On Steam for Windows</p>
-        <h2 id="feature-title">Donkee’s Adventure</h2>
-        <p>A hungry donkey takes on 17 levels of tricky jumps, dodgy traps, and carrots worth chasing.</p>
-        <a class="text-link" href="https://store.steampowered.com/app/4593620/Donkees_Adventure/">Play free on Steam <span aria-hidden="true">↗</span></a>
+    <div class="wrap studio-content">
+      <section class="studio-intro" id="studio" aria-labelledby="studio-title">
+        <h2 class="section-title" id="studio-title">Our company</h2>
+        <p class="lead">Deadly Donkey Studios is an independent game studio and the creator of Donkee’s Adventure. We make fast, playful games with responsive controls and challenges that reward practice.</p>
+      </section>
+
+      <div class="studio-details">
+        <section aria-labelledby="home-founder">
+          <h2 id="home-founder">Founder</h2>
+          <h3>Ahmed Mehmood</h3>
+          <p>Ahmed founded the studio and developed its first game, Donkee’s Adventure.</p>
+        </section>
+        <section aria-labelledby="home-mission">
+          <h2 id="home-mission">Mission</h2>
+          <p>Build games with clear goals, precise controls, and quick retries that make it easy to try a different approach.</p>
+        </section>
+        <section aria-labelledby="home-vision">
+          <h2 id="home-vision">Vision</h2>
+          <p>Grow a catalogue of distinctive indie games that newcomers can pick up and experienced players can keep getting better at.</p>
+        </section>
       </div>
-    </section>
+
+      <section class="game-feature" aria-labelledby="feature-title">
+        <a class="cover-link" href="games.html" aria-label="Explore Donkee’s Adventure">
+          <img src="donkees-adventure.png" alt="Donkee beside a barn with three carrots" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="feature-copy">
+          <p class="eyebrow">Windows · Steam</p>
+          <h2 id="feature-title">Donkee’s Adventure</h2>
+          <p>A hungry donkey takes on 17 levels of tricky jumps, dodgy traps, and carrots worth chasing.</p>
+          <a class="text-link" href="games.html">Explore the game <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer wrap">
