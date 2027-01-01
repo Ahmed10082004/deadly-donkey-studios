@@ -211,10 +211,10 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
 .featured-carousel {
   height: calc(100vh - var(--header-height));
   height: calc(100svh - var(--header-height));
-  background: #000;
+  padding: clamp(10px, 2.2vw, 34px);
 }
 
-.carousel-art { display: block; height: 100%; }
+.carousel-art { display: block; height: 100%; background: #000; }
 .carousel-art:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
 .carousel-art img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -239,8 +239,11 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
 }
 
 .studio-wordmark {
-  min-height: 190px;
-  background: var(--wordmark) center / min(100%, 382px) auto no-repeat;
+  justify-self: end;
+  width: min(100%, 349px);
+  aspect-ratio: 1.8;
+  /* Extend the wordmark's blank right margin past the visible edge. */
+  background: var(--wordmark) left center / 109.4% auto no-repeat;
   mix-blend-mode: var(--logo-blend);
 }
 
@@ -360,7 +363,7 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
   .studio-intro, .studio-details, .game-hero, .game-feature { grid-template-columns: minmax(0, 1fr); }
   .studio-details { gap: 26px; }
   .display-title, .section-title { font-size: clamp(2.25rem, 9.6vw, 4rem); }
-  .studio-wordmark { min-height: 142px; width: min(100%, 302px); background-position: left center; }
+  .studio-wordmark { width: min(100%, 276px); }
 }
 
 @media (max-width: 600px) {
