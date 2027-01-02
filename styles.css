@@ -88,7 +88,8 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
   padding-inline: clamp(14px, 1.6vw, 26px);
 }
 
-.brand { display: flex; justify-self: start; }
+.brand { display: flex; }
+.header-inner .brand { justify-self: start; }
 
 .brand-mark {
   width: 52px;
@@ -452,7 +453,7 @@ body:has(.screenshot-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :root { --header-height: 111px; }
   .header-inner { grid-template-columns: 1fr auto; grid-template-rows: 54px 1fr; align-items: start; gap: 0 10px; }
-  .brand, .header-actions { align-self: center; grid-row: 1; }
+  .header-inner .brand, .header-actions { align-self: center; grid-row: 1; }
   .header-actions { grid-column: 2; gap: 14px; }
   .site-search { grid-column: 1 / -1; grid-row: 2; }
   .brand-mark { width: 45px; background-size: 54px; }
