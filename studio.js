@@ -79,59 +79,71 @@
   }
 
   function setupCarousel(carousel) {
-    const donkee = {
-      title: 'Donkee’s Adventure',
-      image: 'donkees-adventure.png',
-      alt: 'Donkee and three carrots beside a red barn with the Donkee’s Adventure title',
-      url: 'games.html',
-    };
-    const slides = [donkee, donkee, donkee];
-
+    const slides = [
+      { image: 'donkees-adventure.png', alt: 'Donkee and three carrots beside a red barn with the Donkee’s Adventure title' },
+      { image: 'donkee-forest.png?v=2', alt: 'Donkee jumping over spikes in the forest' },
+      { image: 'donkee-snow.png?v=2', alt: 'Donkee on a snowy mountainside' },
+    ];
     const image = carousel.querySelector('[data-feature-image]');
-    const link = carousel.querySelector('[data-feature-link]');
+    const controls = carousel.querySelector('[data-carousel-controls]');
+    const status = carousel.querySelector('[data-carousel-status]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
+    let requestedIndex = 0;
+    let requestNumber = 0;
+    let timer;
+    let fade;
 
     function canRotate() {
-      return !document.hidden && !reduceMotion.matches && !link.matches(':focus-visible');
+      return !document.hidden && !reduceMotion.matches && !carousel.matches(':focus-within');
     }
 
-    async function advance() {
+    function scheduleRotation() {
+      timer = setTimeout(() => {
+        if (canRotate()) showSlide(1);
+        else scheduleRotation();
+      }, 6500);
+    }
+
+    async function showSlide(direction, manual = false) {
+      clearTimeout(timer);
+      const request = ++requestNumber;
+      requestedIndex = (requestedIndex + direction + slides.length) % slides.length;
+      const destination = requestedIndex;
+      const slide = slides[destination];
+
       try {
-        if (!canRotate()) return;
-
-        const next = (index + 1) % slides.length;
-        const slide = slides[next];
-        const imageChanges = image.getAttribute('src') !== slide.image;
-        if (imageChanges) {
+        if (destination === index) return;
+        await new Promise((resolve, reject) => {
           const preload = new Image();
+          preload.onload = resolve;
+          preload.onerror = reject;
           preload.src = slide.image;
-          try {
-            await preload.decode();
-          } catch {
-            index = next;
-            return;
-          }
-        }
-        if (!canRotate()) return;
+        });
+        if (request !== requestNumber || (!manual && !canRotate())) return;
 
-        const fade = image.animate([{ opacity: 1 }, { opacity: .82 }], { duration: 350, easing: 'ease-in-out', fill: 'forwards' });
-        await fade.finished;
-        if (canRotate()) {
-          if (imageChanges) image.src = slide.image;
-          image.alt = slide.alt;
-          link.href = slide.url;
-          link.setAttribute('aria-label', `Explore ${slide.title}`);
-          index = next;
+        image.src = slide.image;
+        image.alt = slide.alt;
+        index = destination;
+        fade?.cancel();
+        if (!reduceMotion.matches) {
+          fade = image.animate([{ opacity: .82 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
         }
-        fade.cancel();
-        if (canRotate()) image.animate([{ opacity: .82 }, { opacity: 1 }], { duration: 350, easing: 'ease-in-out' });
+        if (manual) status.textContent = `Image ${index + 1} of ${slides.length}. ${slide.alt}`;
+      } catch {
+        // Keep the current image if the next one cannot load.
       } finally {
-        setTimeout(advance, 6500);
+        if (request === requestNumber) {
+          requestedIndex = index;
+          scheduleRotation();
+        }
       }
     }
 
-    setTimeout(advance, 6500);
+    controls.querySelector('[data-carousel-previous]').addEventListener('click', () => showSlide(-1, true));
+    controls.querySelector('[data-carousel-next]').addEventListener('click', () => showSlide(1, true));
+    controls.hidden = false;
+    scheduleRotation();
   }
 
   function setupSectionNav(nav) {

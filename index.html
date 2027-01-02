@@ -7,8 +7,8 @@
   <title>Deadly Donkey Studios</title>
   <link rel="icon" type="image/png" href="dds-mark-light.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="studio.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script src="studio.js?v=10" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,9 +46,16 @@
   <main id="main" tabindex="-1">
     <section class="featured-carousel" aria-labelledby="home-title" data-carousel>
       <h1 id="home-title" class="visually-hidden">Deadly Donkey Studios</h1>
-      <a class="carousel-art" href="games.html" aria-label="Explore Donkee’s Adventure" data-feature-link>
-        <img data-feature-image src="donkees-adventure.png" alt="Donkee and three carrots beside a red barn with the Donkee’s Adventure title" width="1024" height="500" fetchpriority="high">
-      </a>
+      <div class="carousel-frame">
+        <a class="carousel-art" href="games.html" aria-label="Explore Donkee’s Adventure">
+          <img data-feature-image src="donkees-adventure.png" alt="Donkee and three carrots beside a red barn with the Donkee’s Adventure title" width="1024" height="500" fetchpriority="high">
+        </a>
+        <div class="carousel-controls" role="group" aria-label="Featured image controls" data-carousel-controls hidden>
+          <button type="button" aria-label="Previous image" data-carousel-previous><span aria-hidden="true">←</span></button>
+          <button type="button" aria-label="Next image" data-carousel-next><span aria-hidden="true">→</span></button>
+        </div>
+        <span class="visually-hidden" role="status" data-carousel-status></span>
+      </div>
     </section>
 
     <div class="wrap studio-content">
@@ -113,10 +120,6 @@
           <a href="./#contact">Contact</a>
         </div>
         <div class="footer-links">
-          <p class="footer-label">Games</p>
-          <a href="games.html">Donkee’s Adventure</a>
-        </div>
-        <div class="footer-links footer-policies">
           <p class="footer-label"><a href="policies.html">Policies</a></p>
           <a href="policies.html#privacy-policy">Privacy policy</a>
           <a href="policies.html#ai-policy">AI policy</a>
@@ -124,6 +127,10 @@
           <a href="policies.html#copyright-policy">Copyright &amp; Intellectual Property Policy</a>
           <a href="policies.html#refund-policy">Refund Policy</a>
           <a href="policies.html#eula">End User Licence Agreement (EULA)</a>
+        </div>
+        <div class="footer-links footer-games">
+          <p class="footer-label">Games</p>
+          <a href="games.html">Donkee’s Adventure</a>
         </div>
       </nav>
     </div>
