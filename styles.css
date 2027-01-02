@@ -239,16 +239,16 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #fff;
-  background: rgb(0 0 0 / 78%);
-  color: #fff;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+  color: var(--ink);
   font-size: 1.45rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.carousel-controls button:hover { background: #fff; color: #000; }
-.carousel-controls button:focus-visible { outline-color: #fff; }
+.carousel-controls button:hover { background: color-mix(in srgb, var(--canvas) 86%, var(--ink)); }
+.carousel-controls button:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 2px var(--canvas); }
 
 @media (max-aspect-ratio: 1/1) {
   .carousel-frame { height: auto; aspect-ratio: 1024 / 500; }
