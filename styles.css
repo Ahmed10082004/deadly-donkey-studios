@@ -239,14 +239,24 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 24px); }
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: var(--canvas);
   color: var(--ink);
-  font-size: 1.45rem;
-  line-height: 1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
   cursor: pointer;
 }
 
+.carousel-controls button::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.carousel-controls [data-carousel-previous]::before { transform: translateX(2px) rotate(-135deg); }
 .carousel-controls button:hover { background: color-mix(in srgb, var(--canvas) 86%, var(--ink)); }
 .carousel-controls button:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 2px var(--canvas); }
 
